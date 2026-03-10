@@ -1,4 +1,4 @@
-![VocalTrack Logo](../VocalTrack/images/VocalTrackLogo_.png)
+![VocalTrack Logo](https://github.com/santiagobarreda/VocalTrack/raw/main/VocalTrack/images/VocalTrackLogo_.png)
 
 # VocalTrack
 
