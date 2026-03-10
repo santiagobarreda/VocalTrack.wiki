@@ -1,5 +1,3 @@
-# Installation and Launch
-
 ## System Requirements
 
 ### Minimum Requirements
