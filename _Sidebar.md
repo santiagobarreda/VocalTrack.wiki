@@ -1,4 +1,4 @@
 * [[Home]]
-* [[installation-and-launch]]
+* [[Installation-and-Launch]]
 * [[Basic-Usage]]
-* [[benchmarking]]
+* [[Benchmarking]]
