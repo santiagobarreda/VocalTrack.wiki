@@ -119,7 +119,7 @@ Files are automatically saved to `recordings/` on exit:
 
 Comprehensive documentation available in the [wiki](wiki/):
 
-- [Installation and Launch](Installation-and-Launch.md)
+- [Installation and Launch](Installation-and-Launch)
 - [Basic Usage](wiki/Basic-Usage.md)
 - [Mode Guides](wiki/Mode-Guides.md)
 - [Settings Reference](wiki/Settings-Reference.md)
