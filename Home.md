@@ -120,12 +120,12 @@ Files are automatically saved to `recordings/` on exit:
 Comprehensive documentation available in the [wiki](wiki/):
 
 - [Installation and Launch](Installation-and-Launch)
-- [Basic Usage](wiki/Basic-Usage.md)
-- [Mode Guides](wiki/Mode-Guides.md)
-- [Settings Reference](wiki/Settings-Reference.md)
-- [Outputs and File Formats](wiki/Outputs-and-File-Formats.md)
-- [Benchmarking](wiki/Benchmarking.md)
-- [Troubleshooting](wiki/Troubleshooting.md)
+- [Basic Usage](Basic-Usage)
+- [Mode Guides](Mode-Guides)
+- [Settings Reference](Settings-Reference)
+- [Outputs and File Formats](Outputs-and-File-Formats)
+- [Benchmarking](Benchmarking)
+- [Troubleshooting](Troubleshooting)
 
 ## Architecture
 
