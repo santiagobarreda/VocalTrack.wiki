@@ -1,8 +1,10 @@
+# Installation and Launch
+
 ## System Requirements
 
 ### Minimum Requirements
 
-- **Python**: 3.7 or higher
+- **Python**: >=3.9 and <3.14
 - **Operating System**: Windows, macOS, or Linux
 - **Audio**: USB microphone or other reasonable high-quality built-in microphone
 - **Display**: 1024×768 minimum resolution
@@ -23,55 +25,79 @@ Alternatively, download the ZIP file from GitHub:
 
 ### Step 2: Install Dependencies
 
+We highly recommend installing VocalTrack's dependencies into a **Python Virtual Environment**. This prevents conflicts with other Python packages on your system.
+
+#### Option A: Virtual Environment Installation (Recommended)
+
+**1. Create the virtual environment (called vocaltrack-env):**
+- **Windows:** `python -m venv vocaltrack-env`
+- **macOS / Linux:** `python3 -m venv vocaltrack-env`
+
+**2. Activate the virtual environment:**
+- **Windows (Command Prompt):** `vocaltrack-env\Scripts\activate.bat`
+- **Windows (PowerShell):** `.\vocaltrack-env\Scripts\Activate.ps1`
+- **macOS / Linux:** `source vocaltrack-env/bin/activate`
+
+*(Note: You will need to activate the virtual environment every time you want to run VocalTrack).*
+
+**3. Install the dependencies:**
+
+*(Because the virtual environment is active, you can use `pip` or `python -m pip` on all operating systems. Using `python -m pip` is required on Windows to prevent file-locking crashes).*
 ```bash
+python -m pip install --upgrade pip setuptools wheel
 pip install -r requirements.txt
 ```
 
+#### Option B: Main System Installation
+
+If you prefer to install the packages globally into your main Python installation (not recommended as it may conflict with other projects):
+
+- **Windows:**
+  ```cmd
+  python -m pip install --upgrade pip setuptools wheel
+  pip install -r requirements.txt
+  ```
+
+- **macOS / Linux:**
+  *(Note: You usually need to use `pip3` or `python3 -m pip` instead of `pip` outside a virtual environment. You may also need to append the `--user` flag if you encounter permission errors).*
+  ```bash
+  python3 -m pip install --upgrade pip setuptools wheel
+  pip3 install -r requirements.txt
+  ```
+
+#### Installed Packages
+
 This installs all required packages:
 
-- **pyaudio** (0.2.13): Real-time audio I/O
+- **PySide6** (≥6.5.0): GUI launcher interface & real-time audio input via QtMultimedia
 - **parselmouth** (0.4.0): Praat-based formant/pitch analysis (optional backend)
 - **pygame** (2.5.0): Graphics and visualization
 - **numpy** (≥1.20.0): Numerical operations
-- **PySide6** (≥6.5.0): GUI launcher interface
 
 ### Step 3: Verify Installation
 
 Test that all dependencies are installed correctly:
 
 ```bash
-python -c "import pyaudio, parselmouth, pygame, numpy, PySide6; print('All dependencies installed successfully!')"
+python -c "import parselmouth, pygame, numpy, PySide6; print('All dependencies installed successfully!')"
 ```
 
 If you see "All dependencies installed successfully!", you're ready to launch VocalTrack.
 
 ## Troubleshooting Installation
 
-### PyAudio Installation Issues
+### QtMultimedia / Audio Dependencies (Linux only)
 
-**Windows:**
+**Windows & macOS:**
 
-If `pip install pyaudio` fails, you may need to install from a wheel file:
-
-1. Download the appropriate `.whl` file from [PyAudio binaries](https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio)
-2. Install using: `pip install path\to\PyAudio-0.2.13-cpXX-cpXX-win_amd64.whl`
-
-**macOS:**
-
-Install PortAudio first using Homebrew:
-
-```bash
-brew install portaudio
-pip install pyaudio
-```
+No extra dependencies are required. PySide6 comes with built-in support for audio devices via QtMultimedia.
 
 **Linux:**
 
-Install development libraries:
+On Linux, QtMultimedia relies on the system GStreamer framework. Install the required packages with:
 
 ```bash
-sudo apt-get install portaudio19-dev python3-pyaudio
-pip install pyaudio
+sudo apt-get install libqt6multimedia6 libqt6multimediawidgets6 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
 ```
 
 ### Permission Errors
@@ -91,7 +117,7 @@ If you encounter permission errors during installation:
 If you see "ModuleNotFoundError" when launching:
 
 1. Re-run: `pip install -r requirements.txt`
-2. Check Python version: `python --version` (must be ≥3.7)
+2. Check Python version: `python --version` (must be >=3.9 and <3.14)
 
 ## Operating System Permissions
 
@@ -116,11 +142,42 @@ No special permissions typically required. If issues occur, check PulseAudio/ALS
 
 ### Start the Launcher
 
-From the project root directory:
+From the project root directory, the launch command depends on how you installed the dependencies:
 
-```bash
-python vocaltrack.py
-```
+**Option A: If using a Virtual Environment (Recommended)**
+
+You must activate the environment first before running the app.
+
+- **Windows (Command Prompt):**
+  ```cmd
+  vocaltrack-env\Scripts\activate.bat
+  python vocaltrack.py
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  .\vocaltrack-env\Scripts\Activate.ps1
+  python vocaltrack.py
+  ```
+- **macOS / Linux:**
+  ```bash
+  source vocaltrack-env/bin/activate
+  python3 vocaltrack.py
+  ```
+
+*(To exit the virtual environment when you're done, simply type `deactivate`)*
+
+**Option B: If using Main System Installation**
+
+If you installed dependencies globally, you can launch directly:
+
+- **Windows:**
+  ```cmd
+  python vocaltrack.py
+  ```
+- **macOS / Linux:**
+  ```bash
+  python3 vocaltrack.py
+  ```
 
 The PySide6 launcher window will appear.
 
@@ -180,7 +237,7 @@ These dialogs configure parameters for all visualization modes:
 
 3. **Recording Settings**
    - Audio input device selection
-   - Displays available PyAudio devices
+   - Displays available QtMultimedia devices
 
 4. **Formant Plot Settings** (LiveVowel)
    - F1/F2 display ranges
@@ -235,7 +292,7 @@ Four colored buttons launch visualization modes:
 If no devices appear, verify:
 - Microphone is connected and powered on
 - OS recognizes the device (check Sound settings)
-- PyAudio can detect devices: `python -c "import pyaudio; pa = pyaudio.PyAudio(); print(f'{pa.get_device_count()} devices found')"`
+- QtMultimedia can detect devices: `python -c "from PySide6.QtCore import QCoreApplication; from PySide6.QtMultimedia import QMediaDevices; app = QCoreApplication([]); print(f'{len(QMediaDevices.audioInputs())} input devices found')"`
 
 ### 2. Configure Analysis Parameters
 
@@ -271,7 +328,7 @@ Click one of the four launch buttons. A Pygame window opens with the real-time v
 
 **Tips for first-time use:**
 - Start with **LivePitch** (simplest workflow: hold Space to record)
-- Try **LiveVowel** next (press Ctrl+V to toggle recording)
+- Try **LiveVowel** next (press Ctrl+R or hide help with Ctrl+? to toggle recording)
 - Experiment with **LiveSpectrogram** for visual phonetics
 - Use **LiveSpectrum** for spectral analysis and resonance visualization
 
@@ -343,7 +400,7 @@ Clicking the X button on the launcher window closes only the launcher. Any runni
 
 **For LiveVowel and LivePitch:**
 - Audio and CSV files are automatically exported to `recordings/` on quit
-- Files are named with timestamps: `speaker_YYYY-MM-DD_HHMMSS.wav` and `speaker_YYYY-MM-DD_HHMMSS_formants.csv` (or `_pitch.csv`)
+- Files are named with timestamps/suffixes: `speaker_YYYY-MM-DD_HHMMSS_vowel_original.wav` (and/or `_downsampled.wav`), `speaker_YYYY-MM-DD_HHMMSS_formants.csv` for LiveVowel; `speaker_YYYY-MM-DD_HHMMSS_pitch_original.wav` (and/or `_downsampled.wav`), `speaker_YYYY-MM-DD_HHMMSS_pitch.csv` for LivePitch
 - Audio saving can be toggled on/off in the recording settings dialog
 
 **For LiveSpectrogram and LiveSpectrum:**

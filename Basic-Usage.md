@@ -1,3 +1,5 @@
+# Basic Usage
+
 ## Overview
 
 VocalTrack is a real-time speech visualization toolkit with four specialized modes for acoustic analysis. The application runs in two stages:
@@ -39,7 +41,7 @@ A Pygame window opens showing the visualization.
 ### 4. Record and Visualize
 
 **LiveVowel:**
-- Press `Ctrl+V` to toggle recording state
+- Press `Ctrl+R` to toggle recording state, or `Ctrl+?` to hide help and start recording
 - Speak naturally to see your vowel formants plotted in F1/F2 space
 - Visual feedback shows current formant position and trajectory tracks
 
@@ -63,8 +65,8 @@ A Pygame window opens showing the visualization.
 All modes support real-time parameter adjustment:
 
 - **Minimum RMS threshold** (`+`/`-`): Filter out background noise
-- **Grid visibility** (`G`): Toggle reference grid overlay
-- **Help overlay** (`H` or `Ctrl+H`): Show keyboard shortcuts
+- **Grid visibility** (`Ctrl+G`): Toggle reference grid overlay
+- **Help overlay** (`Ctrl+?`): Show keyboard shortcuts
 
 Mode-specific adjustments:
 - **LiveSpectrogram**: Gain (`Ctrl++`/`Ctrl+-`), Dynamic range (`+`/`-`)
@@ -73,7 +75,7 @@ Mode-specific adjustments:
 ### 6. Save and Exit
 
 **LiveVowel and LivePitch:**
-- Press `Esc` to quit and automatically export WAV + CSV files
+- Press `Esc` to quit and automatically export WAV + CSV files (if enabled in Recording Settings)
 - Files are saved to `recordings/` directory with timestamp
 - Format: `speaker_YYYY-MM-DD_HHMMSS.wav` and `speaker_YYYY-MM-DD_HHMMSS_formants.csv` (or `_pitch.csv`)
 
@@ -150,7 +152,7 @@ Navigate to the `recordings/` folder to find:
 **Key controls:**
 - `+`/`-`: Decrease/increase dynamic range
 - `Ctrl++`/`Ctrl+-`: Increase/decrease gain
-- `Ctrl+H`: Toggle help overlay
+- `Ctrl+?`: Toggle help overlay
 
 ### LiveSpectrum - Real-Time FFT Display
 
@@ -168,8 +170,8 @@ Navigate to the `recordings/` folder to find:
 
 **Key controls:**
 - `+`/`-`: Adjust gain offset (dB)
-- `G`: Toggle grid overlay
-- `H`: Toggle help overlay
+- `Ctrl+G`: Toggle grid overlay
+- `Ctrl+?`: Toggle help overlay
 
 ## Common Keyboard Controls
 
@@ -178,8 +180,8 @@ These controls work across all four modes:
 | Key | Action |
 |-----|--------|
 | `Esc` | Quit mode and save (if applicable) |
-| `G` | Toggle grid overlay |
-| `H` or `Ctrl+H` | Toggle help overlay with keyboard shortcuts |
+| `Ctrl+G` | Toggle grid overlay |
+| `Ctrl+?` | Toggle help overlay with keyboard shortcuts |
 | `+` or `=` | Increase threshold/gain/dynamic range (mode-dependent) |
 | `-` or `_` | Decrease threshold/gain/dynamic range (mode-dependent) |
 
@@ -189,7 +191,9 @@ These controls work across all four modes:
 
 | Key | Action |
 |-----|--------|
-| `Ctrl+V` | Toggle IPA chooser menu (menu ↔ recording) |
+| `Ctrl+V` | Toggle IPA chooser menu |
+| `Ctrl+R` | Toggle recording state |
+| `Ctrl+?` | Toggle help overlay (stops recording when shown, starts when hidden) |
 | `Ctrl+T` | Toggle vowel template overlay (IPA symbols) |
 | `Backspace` | Undo last finished track |
 | `Delete` | Clear all finished tracks |
@@ -211,15 +215,15 @@ These controls work across all four modes:
 |-----|--------|
 | `+`/`-` | Decrease/increase dynamic range |
 | `Ctrl++`/`Ctrl+-` | Increase/decrease gain (brightness) |
-| `Ctrl+H` | Toggle help overlay |
+| `Ctrl+?` | Toggle help overlay |
 
 ### LiveSpectrum Only
 
 | Key | Action |
 |-----|--------|
 | `+`/`-` | Adjust gain offset (dB) |
-| `G` | Toggle grid overlay |
-| `H` | Toggle help overlay |
+| `Ctrl+G` | Toggle grid overlay |
+| `Ctrl+?` | Toggle help overlay |
 
 ## Recording and Export Behavior
 
