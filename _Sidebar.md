@@ -1,4 +1,8 @@
 * [[Home]]
 * [[Installation-and-Launch]]
 * [[Basic-Usage]]
+* [[Mode-Guides]]
+* [[Outputs-and-File-Formats]]
+* [[Settings-Reference]]
 * [[Benchmarking]]
+* [[Troubleshooting]]
